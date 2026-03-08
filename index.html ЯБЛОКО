@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Apple Tap</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:sans-serif;
+text-align:center;
+margin-top:80px;
+
+/* отключает выделение на всей странице */
+user-select:none;
+-webkit-user-select:none;
+-webkit-touch-callout:none;
+}
+
+h1{
+font-size:32px;
+}
+
+#apple{
+font-size:120px;
+cursor:pointer;
+transition:0.1s;
+
+/* отключаем выделение */
+user-select:none;
+-webkit-user-select:none;
+-webkit-touch-callout:none;
+}
+
+#apple:active{
+transform:scale(0.9);
+}
+
+#clicks{
+font-size:28px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Tap the Apple</h1>
+
+<div id="apple">🍏</div>
+
+<div id="clicks">
+Clicks: <span id="count">0</span>
+</div>
+
+<script>
+
+let clicks = 0;
+
+const apple = document.getElementById("apple");
+const count = document.getElementById("count");
+
+apple.addEventListener("click", function(){
+clicks++;
+count.innerText = clicks;
+});
+
+/* отключаем меню долгого нажатия */
+document.addEventListener("contextmenu", function(e){
+e.preventDefault();
+});
+
+</script>
+
+</body>
+</html>
